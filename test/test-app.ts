@@ -26,6 +26,8 @@ export async function startTestApp(env: Record<string, string> = {}) {
   process.env.JWT_SECRET = 'only-for-tests-only-for-tests-only-for-tests';
   process.env.CLIENT_ORIGIN = 'http://localhost:5173';
   process.env.UPLOAD_DIR = uploadDir;
+  // Empty, so tests never upload to the real Cloudinary account in .env.
+  process.env.CLOUDINARY_URL = '';
   process.env.AUTH_LIMIT_PER_MINUTE = '1000';
   Object.assign(process.env, env);
 
