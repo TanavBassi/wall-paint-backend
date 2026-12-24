@@ -23,6 +23,12 @@ export class Env {
   })
   MONGODB_URI: string;
 
+  /** Empty means: use the computer's own DNS servers. */
+  @Matches(/^([\d.]+(\s*,\s*[\d.]+)*)?$/, {
+    message: 'DNS_SERVERS must look like 8.8.8.8,1.1.1.1',
+  })
+  DNS_SERVERS = '';
+
   @IsString()
   @MinLength(32, {
     message:
@@ -38,6 +44,13 @@ export class Env {
 
   @IsString()
   CLIENT_ORIGIN = 'http://localhost:5173';
+
+  /** Empty means: keep photos in UPLOAD_DIR on this computer. The message never repeats the value, because it holds a secret. */
+  @Matches(/^(cloudinary:\/\/[^:@/\s<>]+:[^:@/\s<>]+@[\w-]+)?$/, {
+    message:
+      'CLOUDINARY_URL must look like cloudinary://<api key>:<api secret>@<cloud name>',
+  })
+  CLOUDINARY_URL = '';
 
   @IsNotEmpty()
   UPLOAD_DIR = 'uploads';

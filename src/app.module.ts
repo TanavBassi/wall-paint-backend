@@ -5,7 +5,8 @@ import { ActivityModule } from './activity/activity.module.js';
 import { AnalyticsModule } from './analytics/analytics.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { ColorsModule } from './colors/colors.module.js';
-import { type Env, validateEnv } from './config/env.js';
+import { databaseOptions } from './config/database.js';
+import { validateEnv } from './config/env.js';
 import { FeedbackModule } from './feedback/feedback.module.js';
 import { HealthController } from './health/health.controller.js';
 import { PatternsModule } from './patterns/patterns.module.js';
@@ -21,11 +22,7 @@ import { UsersModule } from './users/users.module.js';
     ConfigModule.forRoot({ isGlobal: true, validate: validateEnv }),
     MongooseModule.forRootAsync({
       inject: [ConfigService],
-      useFactory: (config: ConfigService<Env, true>) => ({
-        uri: config.get('MONGODB_URI', { infer: true }),
-        serverSelectionTimeoutMS: 10_000,
-        retryAttempts: 2,
-      }),
+      useFactory: databaseOptions,
     }),
     StorageModule,
     AuthModule,

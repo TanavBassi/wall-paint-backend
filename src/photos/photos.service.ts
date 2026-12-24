@@ -78,8 +78,8 @@ export class PhotosService {
   }
 
   async openFile(owner: Types.ObjectId, id: Types.ObjectId) {
-    const { storageKey, mimeType, size } = await this.own(owner, id);
-    return { stream: await this.storage.open(storageKey), mimeType, size };
+    const { storageKey, mimeType } = await this.own(owner, id);
+    return { stream: await this.storage.open(storageKey), mimeType };
   }
 
   /** Deleting a photo also deletes the designs made on it, because they cannot be shown without it. */

@@ -8,4 +8,5 @@ uploads/
 # Secrets. Never commit these.
 .env
 .env.*
+!.env.example
 

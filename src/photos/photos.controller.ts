@@ -49,8 +49,8 @@ export class PhotosController {
     @CurrentUser() user: UserDocument,
     @Param('id', ParseObjectIdPipe) id: Types.ObjectId,
   ): Promise<StreamableFile> {
-    const { stream, mimeType, size } = await this.photos.openFile(user._id, id);
-    return new StreamableFile(stream, { type: mimeType, length: size });
+    const { stream, mimeType } = await this.photos.openFile(user._id, id);
+    return new StreamableFile(stream, { type: mimeType });
   }
 
   @Delete(':id')
